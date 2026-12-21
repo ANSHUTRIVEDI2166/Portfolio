@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   HiOutlineAcademicCap,
@@ -21,6 +22,36 @@ const fadeUp = (delay = 0) => ({
   },
 });
 
+function currentPeriod(start, now = new Date()) {
+  // Count both calendar months, consistent with the completed roles.
+  const total = (now.getFullYear() - start.getFullYear()) * 12
+    + now.getMonth() - start.getMonth() + 1;
+  const years = Math.floor(total / 12);
+  const months = total % 12;
+  const duration = [
+    years && `${years} ${years === 1 ? 'yr' : 'yrs'}`,
+    months && `${months} ${months === 1 ? 'mo' : 'mos'}`,
+  ].filter(Boolean).join(' ');
+  const label = start.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  return `${label} – Present · ${duration}`;
+}
+
+function CurrentPeriod({ start }) {
+  const [period, setPeriod] = useState(() => currentPeriod(start));
+
+  useEffect(() => {
+    const refresh = () => setPeriod(currentPeriod(start));
+    const timer = setInterval(refresh, 60_000);
+    window.addEventListener('focus', refresh);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('focus', refresh);
+    };
+  }, [start]);
+
+  return period;
+}
+
 const experiences = [
   {
     id: 'ap-techpower',
@@ -31,7 +62,7 @@ const experiences = [
     roles: [
       {
         title: 'Head of Product Engineering',
-        period: 'May 2026 – Present · 4 mos',
+        start: new Date(2026, 4, 1),
       },
     ],
     summary:
@@ -235,7 +266,7 @@ const ExperienceCard = ({ exp, index }) => {
                     color: 'var(--color-text-muted)',
                   }}
                 >
-                  {role.period}
+                  {role.period ?? <CurrentPeriod start={role.start} />}
                 </span>
               </div>
               {role.description && (

@@ -16,6 +16,16 @@ const fadeUp = (delay = 0) => ({
 
 const publications = [
   {
+    id: 'fwi-gated-lstm',
+    title: 'Physics-informed wildfire prediction for the Indian subcontinent using FWI-Gated LSTM',
+    venue: 'Software Impacts (Scopus Q2)',
+    publisher: 'Elsevier',
+    description:
+      'The study combines the Fire Weather Index (FWI) with a long short-term memory (LSTM) network to predict wildfires across the Indian subcontinent. The model uses fire weather conditions to guide how it learns patterns over time.',
+    link: 'https://www.sciencedirect.com/science/article/pii/S2665963826000862',
+    tags: ['Physics-informed ML', 'Wildfire Prediction', 'Fire Weather Index', 'LSTM'],
+  },
+  {
     id: 'democraticnet',
     title:
       'DemocraticNet: A Deep Learning Pipeline for Multi-Class Multi-Label Ministry News Classification',
@@ -126,7 +136,7 @@ const ResearchSection = () => {
                   letterSpacing: '0.08em',
                 }}
               >
-                {pub.publisher} · {pub.date}
+                {pub.publisher}{pub.date && ` · ${pub.date}`}
               </span>
             </div>
 
