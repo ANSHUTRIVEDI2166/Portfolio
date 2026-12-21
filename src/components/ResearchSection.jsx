@@ -259,7 +259,7 @@ const ResearchSection = () => {
             <span style={{ color: 'var(--color-accent-purple)', fontWeight: 600 }}>
               Forthcoming:
             </span>{' '}
-            Two additional journal papers are currently under review and will be published soon. Stay tuned for updates.
+            One additional journal paper is currently under review.
           </p>
         </motion.div>
       </div>
